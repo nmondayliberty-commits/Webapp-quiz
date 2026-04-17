@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Algebra Master Quiz: Simplification, Factorization, Substitution</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f1f5f9 0%, #e6edf4 100%);
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px 16px;
+        }
+
+        /* Main card container */
+        .quiz-container {
+            max-width: 950px;
+            width: 100%;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* header */
+        .quiz-header {
+            background: #0f172a;
+            color: white;
+            padding: 1.2rem 2rem;
+            text-align: center;
+        }
+
+        .quiz-header h1 {
+            margin: 0;
+            font-size: 1.7rem;
+            letter-spacing: -0.3px;
+        }
+
+        .quiz-header p {
+            margin: 0.4rem 0 0;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* question panel */
+        .question-panel {
+            padding: 1.8rem 2rem 1rem 2rem;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .q-num {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #3b82f6;
+            background: #eff6ff;
+            display: inline-block;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            margin-bottom: 1rem;
+        }
+
+        .question-text {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #0f172a;
+            margin: 0.5rem 0 1.2rem 0;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin: 1rem 0 0.8rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 0.7rem 1rem;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            transition: 0.1s linear;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        input[type="radio"] {
+            width: 1.2rem;
+            height: 1.2rem;
+            accent-color: #3b82f6;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .option label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        /* solution area */
+        .solution-area {
+            margin: 1rem 2rem 1.2rem 2rem;
+            background: #fefce8;
+            border-left: 5px solid #eab308;
+            padding: 1rem 1.2rem;
+            border-radius: 1rem;
+            font-size: 0.95rem;
+            color: #854d0e;
+            transition: 0.2s;
+        }
+
+        .solution-title {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .solution-detail {
+            line-height: 1.5;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+        }
+
+        /* nav buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 2rem 1.5rem 2rem;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            background: #f1f5f9;
+            border: none;
+            padding: 0.7rem 1.4rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: 0.15s;
+            color: #1e293b;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        button.primary {
+            background: #3b82f6;
+            color: white;
+            box-shadow: 0 4px 8px rgba(59,130,246,0.2);
+        }
+
+        button.primary:hover {
+            background: #2563eb;
+            transform: scale(0.97);
+        }
+
+        button:hover {
+            background: #e2e8f0;
+            transform: translateY(-1px);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* score sheet */
+        .score-sheet {
+            background: #fef9f0;
+            margin: 1.2rem 2rem 2rem 2rem;
+            padding: 1rem 1.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid #ffe4b5;
+            text-align: center;
+        }
+
+        .score-badge {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #b45309;
+        }
+
+        .score-details {
+            font-size: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        hr {
+            margin: 0 2rem;
+            border-color: #e2e8f0;
+        }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 1rem;
+            color: #64748b;
+        }
+
+        @media (max-width: 600px) {
+            .question-panel, .nav-buttons, .solution-area, .score-sheet {
+                padding-left: 1rem;
+                padding-right: 1rem;
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+            .question-text {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container" id="quizApp">
+    <div class="quiz-header">
+        <h1>📐 Algebra Master Quiz</h1>
+        <p>Simplification | Factorization | Removing Brackets | Substitution</p>
+    </div>
+    <div class="question-panel">
+        <div class="q-num" id="qNumDisplay">Question <span id="currentQNumber">1</span> / 30</div>
+        <div class="question-text" id="questionText">Loading...</div>
+        <div class="options" id="optionsContainer"></div>
+    </div>
+    <div class="solution-area" id="solutionArea">
+        <div class="solution-title">📖 Full Solution</div>
+        <div class="solution-detail" id="solutionDetail">Click 'Submit' to see step-by-step working.</div>
+    </div>
+    <div class="nav-buttons">
+        <button id="prevBtn" class="prev">◀ Previous</button>
+        <button id="submitBtn" class="primary">✅ Submit Answer</button>
+        <button id="nextBtn" class="next">Next ▶</button>
+    </div>
+    <div id="scorePanel" class="score-sheet" style="display: none;">
+        <!-- dynamic score sheet appears after final submit (or can be shown live) -->
+    </div>
+    <div class="footer-note">✔️ Select an option, click Submit to check & see solution. Navigate with Next/Previous.</div>
+</div>
+
+<script>
+    // ---------- 30 ALGEBRA QUESTIONS (simplify, factorize, brackets, substitution) ----------
+    const QUESTIONS = [
+        { text: "Simplify: 3x + 5x - 2x", options: ["6x", "5x", "8x", "10x"], correct: 0, solution: "Combine like terms: 3x + 5x = 8x, then 8x - 2x = 6x." },
+        { text: "Expand and simplify: 4(2x + 3)", options: ["8x + 12", "6x + 7", "8x + 3", "2x + 12"], correct: 0, solution: "Distribute 4: 4*2x = 8x, 4*3 = 12 → 8x + 12." },
+        { text: "Factorize completely: 6x + 9", options: ["3(2x+3)", "3(2x+9)", "6(x+1.5)", "9(2x+1)"], correct: 0, solution: "Greatest common factor is 3: 6x+9 = 3(2x+3)." },
+        { text: "If a = 3, b = 2, evaluate: 5a - 2b", options: ["11", "9", "7", "13"], correct: 0, solution: "Substitute: 5(3) - 2(2) = 15 - 4 = 11." },
+        { text: "Simplify: (2x + 3y) + (4x - y)", options: ["6x + 2y", "6x + 4y", "2x + 2y", "8x + 2y"], correct: 0, solution: "Group like terms: 2x+4x=6x, 3y - y = 2y → 6x+2y." },
+        { text: "Remove brackets: 3(2x - 5) + 4x", options: ["10x -15", "6x -15+4x", "10x -5", "6x -5"], correct: 0, solution: "3*2x=6x, 3*(-5)=-15 → 6x-15+4x = 10x-15." },
+        { text: "Factorize: x² + 5x", options: ["x(x+5)", "x²(1+5)", "5x(x+1)", "x(5x+1)"], correct: 0, solution: "Common factor x: x(x+5)." },
+        { text: "Substitute p=4, q= -1: 2p² - 3q", options: ["35", "32", "29", "31"], correct: 0, solution: "2(4)² - 3(-1) = 2*16 +3 = 32+3=35." },
+        { text: "Simplify: 7a - 2a + 3b - b", options: ["5a + 2b", "5a + 4b", "9a + 2b", "7a+2b"], correct: 0, solution: "7a-2a=5a, 3b-b=2b → 5a+2b." },
+        { text: "Expand: (x+2)(x+3)", options: ["x²+5x+6", "x²+6x+5", "2x+5", "x²+5x+5"], correct: 0, solution: "FOIL: x*x=x², x*3=3x, 2*x=2x, 2*3=6 → x²+5x+6." },
+        { text: "Factorize: 4x² - 9", options: ["(2x-3)(2x+3)", "(4x-3)(x+3)", "(2x-3)²", "2x(2x-9)"], correct: 0, solution: "Difference of squares: (2x)² - 3² = (2x-3)(2x+3)." },
+        { text: "If x=2, y=3: 3x²y - y", options: ["33", "36", "30", "27"], correct: 0, solution: "3*(4)*3 - 3 = 36 - 3 = 33." },
+        { text: "Simplify: 5(2x - 1) - 3(x + 2)", options: ["7x - 11", "7x - 7", "10x -5 -3x-6=7x-11", "10x-5-3x-6=7x-11"], correct: 0, solution: "5*2x=10x, 5*(-1)=-5; -3*x=-3x, -3*2=-6 → 10x-5-3x-6 = 7x-11." },
+        { text: "Remove brackets: -2(3x - 4y)", options: ["-6x + 8y", "-6x - 8y", "6x - 8y", "-6x+4y"], correct: 0, solution: "-2*3x = -6x, -2*(-4y)=+8y → -6x+8y." },
+        { text: "Factorize: 5xy - 10x", options: ["5x(y-2)", "5x(y-10)", "5y(x-2)", "x(5y-10)"], correct: 0, solution: "Common factor 5x: 5x(y - 2)." },
+        { text: "Substitute m = 5, n=2: (m+n)² - mn", options: ["39", "49", "29", "41"], correct: 0, solution: "(5+2)² - 5*2 = 49 - 10 = 39." },
+        { text: "Simplify: 2(3a+4) - (a-2)", options: ["5a+10", "5a+6", "6a+8-a+2=5a+10", "6a+8-a-2=5a+6"], correct: 0, solution: "2*3a=6a, 2*4=8; -(a-2)= -a+2 → 6a+8 -a+2 = 5a+10." },
+        { text: "Factorize: x² - 7x + 12", options: ["(x-3)(x-4)", "(x+3)(x+4)", "(x-6)(x-2)", "(x-12)(x+1)"], correct: 0, solution: "Find factors of 12 that sum to -7: -3 and -4 → (x-3)(x-4)." },
+        { text: "If p= -2, evaluate: p³ + 4p", options: ["-16", "-8", "0", "16"], correct: 0, solution: "(-2)³ = -8, 4(-2) = -8 → -8 + (-8) = -16." },
+        { text: "Expand and simplify: (x-5)²", options: ["x² -10x +25", "x²+25", "x²-25", "x²+10x+25"], correct: 0, solution: "(x-5)(x-5) = x² -5x -5x +25 = x² -10x+25." },
+        { text: "Simplify: 4x + 2(3x - 1)", options: ["10x - 2", "10x -1", "4x+6x-2=10x-2", "7x-2"], correct: 0, solution: "2(3x-1)=6x-2, then 4x+6x-2=10x-2." },
+        { text: "Factorize: 8a²b - 12ab²", options: ["4ab(2a - 3b)", "4ab(2a-3b²)", "ab(8a-12b)", "4a²b(2-3b)"], correct: 0, solution: "GCF=4ab: 8a²b/(4ab)=2a, -12ab²/(4ab) = -3b → 4ab(2a-3b)." },
+        { text: "Substitute r=3, s=4: 2r(s - r) + s", options: ["10", "14", "8", "12"], correct: 0, solution: "2*3(4-3)+4 = 6(1)+4 = 6+4=10." },
+        { text: "Remove brackets and simplify: 2x(3x - 5) + 4x²", options: ["10x² -10x", "6x²-10x+4x²=10x²-10x", "8x²-5x", "10x²-5x"], correct: 0, solution: "2x*3x=6x², 2x*(-5)=-10x → 6x²-10x+4x²=10x²-10x." },
+        { text: "Factorize: 9x² - 16y²", options: ["(3x-4y)(3x+4y)", "(9x-4y)(x+4y)", "(3x+4y)²", "(3x-4y)²"], correct: 0, solution: "Difference of squares: (3x)² - (4y)² = (3x-4y)(3x+4y)." },
+        { text: "Simplify: 5(x+2) - 2(2x-3)", options: ["x + 16", "x + 4", "9x+4", "x+10"], correct: 0, solution: "5x+10 -4x+6 = (5x-4x) + (10+6)= x+16." },
+        { text: "If a = -1, b= 2, find value: a²b - 3ab", options: ["8", "2", "-2", "6"], correct: 0, solution: "(-1)²*2 - 3*(-1)*2 = 1*2 - (-6) = 2+6=8." },
+        { text: "Expand: (3x - 2)(x + 4)", options: ["3x² +10x -8", "3x² -10x -8", "3x²+14x-8", "3x²+2x-8"], correct: 0, solution: "3x*x=3x², 3x*4=12x, -2*x=-2x, -2*4=-8 → 3x²+10x-8." },
+        { text: "Factorize: 2x² + 8x", options: ["2x(x+4)", "2x(x+8)", "x(2x+8)", "2(x²+4x)"], correct: 0, solution: "Common factor 2x: 2x(x+4)." },
+        { text: "Simplify: 4(2a - b) - 3(a + 2b)", options: ["5a - 10b", "5a - 2b", "8a-4b-3a-6b=5a-10b", "11a -2b"], correct: 0, solution: "4*2a=8a, 4*(-b)=-4b; -3*a=-3a, -3*2b=-6b → 8a-4b-3a-6b=5a-10b." }
+    ];
+
+    // Ensure each question has consistent structure
+    const TOTAL_QS = QUESTIONS.length; // 30
+
+    // State
+    let currentIndex = 0;               // 0-based
+    let userAnswers = new Array(TOTAL_QS).fill(null);   // store selected option index (0-3) or null
+    let answerSubmitted = new Array(TOTAL_QS).fill(false); // whether submit clicked for that question
+    let finalScore = null;               // store when score computed
+
+    // DOM elements
+    const questionTextEl = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const solutionDetailEl = document.getElementById('solutionDetail');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const scorePanelDiv = document.getElementById('scorePanel');
+    const currentQNumberSpan = document.getElementById('currentQNumber');
+
+    // Helper: Render current question (load saved selection & show stored solution if submitted)
+    function renderCurrentQuestion() {
+        const q = QUESTIONS[currentIndex];
+        questionTextEl.innerText = q.text;
+        currentQNumberSpan.innerText = currentIndex + 1;
+
+        // generate options html
+        let optionsHtml = '';
+        q.options.forEach((opt, idx) => {
+            const checkedAttr = (userAnswers[currentIndex] === idx) ? 'checked' : '';
+            optionsHtml += `
+                <div class="option" data-opt-index="${idx}">
+                    <input type="radio" name="questionOption" value="${idx}" id="opt_${idx}" ${checkedAttr}>
+                    <label for="opt_${idx}">${String.fromCharCode(97+idx)}. ${opt}</label>
+                </div>
+            `;
+        });
+        optionsContainer.innerHTML = optionsHtml;
+
+        // attach event listeners to radio groups
+        const radioBtns = document.querySelectorAll('input[name="questionOption"]');
+        radioBtns.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                // store selected option index without auto-submit
+                const selectedVal = parseInt(e.target.value);
+                userAnswers[currentIndex] = selectedVal;
+                // if answer was previously submitted, reset submitted flag for this question when user changes answer
+                if (answerSubmitted[currentIndex] === true) {
+                    answerSubmitted[currentIndex] = false;
+                    // also clear solution area to reflect not yet submitted?
+                    if (currentIndex === currentIndex) { // current
+                        solutionDetailEl.innerHTML = "✏️ Answer changed. Click 'Submit' to check & see solution.";
+                        // Also remove any style
+                    }
+                }
+                // re-render might clear but we keep flag
+                // but we need to keep solution area updated if current is unsolved.
+                if (currentIndex === currentIndex && !answerSubmitted[currentIndex]) {
+                    if (solutionDetailEl.innerText.includes("Correct") || solutionDetailEl.innerText.includes("Incorrect")) {
+                        solutionDetailEl.innerHTML = "✏️ New answer selected. Press Submit to verify.";
+                    }
+                }
+            });
+        });
+
+        // Show solution if already submitted for this question
+        if (answerSubmitted[currentIndex]) {
+            const selected = userAnswers[currentIndex];
+            const isCorrect = (selected === q.correct);
+            const correctLetter = String.fromCharCode(97 + q.correct);
+            const correctAnswerText = q.options[q.correct];
+            const userChoiceText = (selected !== null) ? q.options[selected] : "None";
+            const status = isCorrect ? "✅ Correct!" : "❌ Incorrect";
+            solutionDetailEl.innerHTML = `<strong>${status}</strong><br>Your answer: ${userChoiceText}<br>Correct: ${correctLetter}. ${correctAnswerText}<br><br>📐 Step-by-step:<br>${q.solution}`;
+        } else {
+            // if not submitted but there is a selected answer, we can show a prompt
+            if (userAnswers[currentIndex] !== null && !answerSubmitted[currentIndex]) {
+                solutionDetailEl.innerHTML = "⚡ Answer selected. Click 'Submit' to validate & see full working.";
+            } else if (!answerSubmitted[currentIndex]) {
+                solutionDetailEl.innerHTML = "📌 Choose an option and click Submit to see the full algebraic solution.";
+            }
+        }
+    }
+
+    // submit logic: validate current question, show solution, update score sheet live (optional)
+    function handleSubmit() {
+        const selectedIdx = userAnswers[currentIndex];
+        if (selectedIdx === null || selectedIdx === undefined) {
+            alert("Please select an option before submitting.");
+            return;
+        }
+
+        // mark submitted for current question
+        answerSubmitted[currentIndex] = true;
+        const q = QUESTIONS[currentIndex];
+        const isCorrect = (selectedIdx === q.correct);
+        const correctLetter = String.fromCharCode(97 + q.correct);
+        const correctAnsText = q.options[q.correct];
+        const userChoice = q.options[selectedIdx];
+
+        let statusIcon = isCorrect ? "✅ Correct!" : "❌ Incorrect";
+        let solutionText = `${statusIcon}<br>Your answer: ${userChoice}<br>Correct: ${correctLetter}. ${correctAnsText}<br><br>📐 Full working:<br>${q.solution}`;
+        solutionDetailEl.innerHTML = solutionText;
+
+        // recompute score sheet after each submit (dynamic)
+        updateScoreSheet();
+        // Re-render to keep consistent but no need to reload
+    }
+
+    // compute total correct and update score sheet panel
+    function updateScoreSheet() {
+        let correctCount = 0;
+        for (let i = 0; i < TOTAL_QS; i++) {
+            if (answerSubmitted[i] && userAnswers[i] !== null && userAnswers[i] === QUESTIONS[i].correct) {
+                correctCount++;
+            }
+        }
+        const attempted = answerSubmitted.filter(val => val === true).length;
+        const percentage = Math.round((correctCount / TOTAL_QS) * 100);
+        scorePanelDiv.style.display = 'block';
+        scorePanelDiv.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <div><span class="score-badge">🎯 ${correctCount} / ${TOTAL_QS}</span></div>
+                <div>📊 ${percentage}% • Attempted: ${attempted}</div>
+            </div>
+            <div class="score-details">
+                ⭐ Keep going! Submit all answers to maximize score. 
+                ${attempted === TOTAL_QS ? '🏆 Full quiz completed! Great job.' : '📝 You can review and submit remaining questions.'}
+            </div>
+            <button id="resetScoreView" style="background:#facc15; margin-top:8px; padding:4px 12px;">🔄 Reset All Answers</button>
+        `;
+        const resetBtn = document.getElementById('resetScoreView');
+        if (resetBtn) {
+            resetBtn.addEventListener('click', () => {
+                if (confirm("⚠️ Reset all answers & progress? This will clear all submissions.")) {
+                    userAnswers.fill(null);
+                    answerSubmitted.fill(false);
+                    currentIndex = 0;
+                    renderCurrentQuestion();
+                    updateScoreSheet();
+                    solutionDetailEl.innerHTML = "All answers reset. Start fresh!";
+                }
+            });
+        }
+    }
+
+    // navigation: previous
+    function goPrev() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderCurrentQuestion();
+        } else {
+            alert("You're at the first question.");
+        }
+    }
+
+    function goNext() {
+        if (currentIndex < TOTAL_QS - 1) {
+            currentIndex++;
+            renderCurrentQuestion();
+        } else {
+            alert("You've reached the last question. Use Submit to check answers.");
+        }
+    }
+
+    // attach event listeners and initial render
+    function init() {
+        renderCurrentQuestion();
+        updateScoreSheet();  // initially empty but shows 0/30
+        prevBtn.addEventListener('click', goPrev);
+        nextBtn.addEventListener('click', goNext);
+        submitBtn.addEventListener('click', handleSubmit);
+    }
+
+    init();
+</script>
+</body>
+</html>
